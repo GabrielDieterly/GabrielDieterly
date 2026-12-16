@@ -1,9 +1,9 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GabrielDieterly/GabrielDieterly/output/tui-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/GabrielDieterly/GabrielDieterly/output/tui-light.svg" />
-  <img alt="Gabe D. — Live TUI Dashboard" src="https://raw.githubusercontent.com/GabrielDieterly/GabrielDieterly/output/tui-dark.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GabrielDieterly/GabrielDieterly/refs/heads/output/tui-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/GabrielDieterly/GabrielDieterly/refs/heads/output/tui-light.svg" />
+  <img alt="Gabe D. — Live TUI Dashboard" src="https://raw.githubusercontent.com/GabrielDieterly/GabrielDieterly/refs/heads/output/tui-dark.svg" width="100%" />
 </picture>
 
 <br />
