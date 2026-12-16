@@ -1,0 +1,18 @@
+# Editable config for GabrielDieterly's live GitHub profile TUI.
+# Change any field here and push (or run the GitHub Action) to re-render.
+
+[profile]
+username = "GabrielDieterly"
+handle = "gabe"
+role = "RPA & UI Automation"
+stack = "Python · Rust · TS / JS"
+pinned_repo = "deadlock-mod-manager/deadlock-mod-manager"
+x_handle = "GabrielDieterly"
+steam_vanity = "mrchipa"
+
+[theme]
+dark = "catppuccin"        # everforest | catppuccin | gruvbox | tokyo-night
+light = "catppuccin-latte" # catppuccin-latte | everforest-light
+
+[avatar]
+grid = 32                  # terminal pixel portrait resolution (e.g. 24, 32, 48)

@@ -1,0 +1,46 @@
+name: Update Live TUI Profile
+
+on:
+  schedule:
+    # Refresh every 6 hours so Steam recently played & GitHub activity stay live
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "profile.toml"
+      - "scripts/render_tui.py"
+      - ".github/workflows/update-tui.yml"
+
+jobs:
+  render:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Ensure ImageMagick is available
+        run: |
+          if ! command -v convert >/dev/null 2>&1 && ! command -v magick >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y imagemagick
+          fi
+
+      - name: Render dark and light live TUI SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/render_tui.py --config profile.toml --mode dark --output dist/tui-dark.svg
+          python3 scripts/render_tui.py --config profile.toml --mode light --output dist/tui-light.svg
+
+      - name: Publish SVGs to output branch
+        uses: crazy-max/ghaction-github-pages@v5
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
